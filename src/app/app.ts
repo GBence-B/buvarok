@@ -8,5 +8,6 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('munkaido-naplo');
+  protected readonly title = signal('Munkaidő Napló');
 }
+

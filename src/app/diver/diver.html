@@ -1,0 +1,62 @@
+
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="card shadow">
+      <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2 class="mb-0">Búvárok Adatbázisa</h2>
+        <div class="input-group input-group-sm" style="width: 300px;">
+          <input 
+            #filterInput
+            type="text" 
+            class="form-control" 
+            placeholder="Szűrés név alapján..."
+            [value]="nevFilter()"
+            (input)="nevFilter.set(filterInput.value)"
+          />
+          <button class="btn btn-outline-light" type="button" (click)="nevFilter.set('')">Töröl</button>
+        </div>
+      </div>
+      <div class="card-body p-0">
+        @if (filteredBuvarok().length > 0) {
+          <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>ID</th>
+                  <th>Név</th>
+                  <th>Kor</th>
+                  <th>Nem</th>
+                  <th>Magasság (cm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (buvar of filteredBuvarok(); track buvar.id) {
+                  <tr>
+                    <td>{{ buvar.id }}</td>
+                    <td><strong>{{ buvar.nev }}</strong></td>
+                    <td>{{ buvar.kor }}</td>
+                    <td>{{ buvar.nem }}</td>
+                    <td>{{ buvar.magassag }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="p-3 bg-light text-center border-top">
+            <small class="text-muted">Megjelenítve {{ filteredBuvarok().length }} / {{ allBuvarok().length }} búvár</small>
+          </div>
+        } @else {
+          <div class="text-center py-5">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h5>Nincs találat "<strong>{{ nevFilter() }}</strong>" szűrőre.</h5>
+            <p class="text-muted">Próbálj másik nevet vagy töröld a szűrőt.</p>
+          </div>
+        }
+      </div>
+      <div class="card-footer text-center">
+        <a routerLink="/home" class="btn btn-outline-secondary">← Kezdőlap</a>
+      </div>
+    </div>
+  </div>
+</div>
+
